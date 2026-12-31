@@ -421,7 +421,7 @@ export function renderFooter(onNavigate, { hidden = false } = {}) {
                         Software engineering studio delivering production Java backends, Flutter mobile apps, and custom RAG AI assistants.
                     </p>
                     <div style="font-size: 0.82rem;" class="text-secondary">
-                        <div>information@bluewave.tech</div>
+                        <div>info@bluewavetech.com</div>
                     </div>
                 </div>
 
