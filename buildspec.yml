@@ -1,0 +1,17 @@
+version: 1.0.0
+
+phases:
+  build:
+    commands:
+      - echo "Deploying static website to S3..."
+      - >
+        aws s3 sync . s3://hiremind-ui-bucket
+        --delete
+        --exclude ".git/*"
+        --exclude ".gitignore"
+        --exclude "buildspec.yml"
+        --exclude "README.md"
+        --exclude ".DS_Store"
+  post_build:
+    commands:
+      - echo "Deployment to hiremind-ui-bucket completed."
