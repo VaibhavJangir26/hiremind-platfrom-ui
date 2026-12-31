@@ -165,8 +165,8 @@ function renderDrawer({ activeRoute, isDashboardMode, activeDashboardTab, onNavi
             <div class="drawer-group">
                 <div class="drawer-section-title drawer-label">${isRecruiter ? 'Recruiter Workspace' : 'Candidate Workspace'}</div>
                 ${dashboardItems.map(item => {
-                    const isActive = activeRoute !== 'applicants' && activeDashboardTab === item.tab;
-                    return `
+            const isActive = activeRoute !== 'applicants' && activeDashboardTab === item.tab;
+            return `
                         <button type="button"
                             class="drawer-item ${isActive ? 'active' : ''}"
                             data-dash-tab="${item.tab}"
@@ -175,7 +175,7 @@ function renderDrawer({ activeRoute, isDashboardMode, activeDashboardTab, onNavi
                             <span class="drawer-label">${escapeHtml(item.label)}</span>
                         </button>
                     `;
-                }).join('')}
+        }).join('')}
             </div>
 
             <div class="drawer-divider"></div>
@@ -202,8 +202,8 @@ function renderDrawer({ activeRoute, isDashboardMode, activeDashboardTab, onNavi
             <div class="drawer-group">
                 <div class="drawer-section-title drawer-label">Navigation</div>
                 ${publicLinks.map(item => {
-                    const isActive = item.route === activeRoute || (item.matchRoutes && item.matchRoutes.includes(activeRoute));
-                    return `
+            const isActive = item.route === activeRoute || (item.matchRoutes && item.matchRoutes.includes(activeRoute));
+            return `
                         <button type="button"
                             class="drawer-item ${isActive ? 'active' : ''}"
                             data-drawer-route="${item.route}"
@@ -212,7 +212,7 @@ function renderDrawer({ activeRoute, isDashboardMode, activeDashboardTab, onNavi
                             <span class="drawer-label">${escapeHtml(item.label)}</span>
                         </button>
                     `;
-                }).join('')}
+        }).join('')}
                 ${!isAuthed ? `
                     <button type="button" class="drawer-item" id="drawer-recruiter-login" title="Recruiter Login">
                         <span class="drawer-item-icon">${Icons.Lock}</span>
@@ -337,13 +337,13 @@ function renderTopBar({ activeRoute, isDashboardMode, activeDashboardTab, onNavi
 
             <div class="nav-links" aria-label="Primary">
                 ${publicLinks.map(item => {
-                    const isActive = item.route === activeRoute || (item.matchRoutes && item.matchRoutes.includes(activeRoute));
-                    return `
+        const isActive = item.route === activeRoute || (item.matchRoutes && item.matchRoutes.includes(activeRoute));
+        return `
                         <button type="button" class="nav-item ${isActive ? 'active' : ''}" data-nav-route="${item.route}">
                             ${escapeHtml(item.label)}
                         </button>
                     `;
-                }).join('')}
+    }).join('')}
             </div>
 
             <div class="nav-actions">
@@ -421,7 +421,7 @@ export function renderFooter(onNavigate, { hidden = false } = {}) {
                         Software engineering studio delivering production Java backends, Flutter mobile apps, and custom RAG AI assistants.
                     </p>
                     <div style="font-size: 0.82rem;" class="text-secondary">
-                        <div>hello@bluewave.tech</div>
+                        <div>info@bluewave.tech</div>
                     </div>
                 </div>
 
@@ -451,8 +451,8 @@ export function renderFooter(onNavigate, { hidden = false } = {}) {
                     <div class="footer-link-list">
                         ${(!isAuthed || !isRecruiter) ? `<button type="button" class="footer-link" data-footer-route="candidate">Candidate Portal</button>` : ''}
                         ${isRecruiter
-                            ? `<button type="button" class="footer-link" data-footer-route="recruiter">Recruiter Hub</button>`
-                            : (!isAuthed ? `<button type="button" class="footer-link" id="footer-recruiter-login">Recruiter Login</button>` : '')}
+            ? `<button type="button" class="footer-link" data-footer-route="recruiter">Recruiter Hub</button>`
+            : (!isAuthed ? `<button type="button" class="footer-link" id="footer-recruiter-login">Recruiter Login</button>` : '')}
                         <button type="button" class="footer-link" data-legal-doc="privacy">Privacy Policy</button>
                         <button type="button" class="footer-link" data-legal-doc="terms">Terms &amp; Conditions</button>
                     </div>
